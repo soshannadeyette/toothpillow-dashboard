@@ -50,7 +50,7 @@ interface RefMonth {
 }
 
 const REFERRER_DATA: Record<string, RefMonth> = {
-  // Source: Salesforce "Monthly Submissions by Referral Type" export, November 16, 2026
+  // Source: Salesforce "Monthly Submissions by Referral Type" export, November 30, 2026
   "2023-01": {total:24, Parent:8, "Dental Office":6, "Airway Ambassador":9, Influencer:0, Podcast:0, Instagram:0, TikTok:0, Facebook:0, "Meta Ad":0, "Online Search":0, "Unknown Referral":0, "Unknown Professional Referral":0, Other:0, MYO:1},
   "2023-02": {total:60, Parent:19, "Dental Office":19, "Airway Ambassador":20, Influencer:0, Podcast:0, Instagram:0, TikTok:0, Facebook:0, "Meta Ad":0, "Online Search":1, "Unknown Referral":0, "Unknown Professional Referral":0, Other:0, MYO:1},
   "2023-03": {total:51, Parent:18, "Dental Office":18, "Airway Ambassador":10, Influencer:0, Podcast:0, Instagram:0, TikTok:0, Facebook:0, "Meta Ad":0, "Online Search":1, "Unknown Referral":0, "Unknown Professional Referral":0, Other:1, MYO:3},
@@ -96,14 +96,14 @@ const REFERRER_DATA: Record<string, RefMonth> = {
   "2026-07": {total:1965, Parent:106, "Dental Office":389, "Airway Ambassador":91, Influencer:601, Podcast:161, Instagram:77, TikTok:1, Facebook:22, "Meta Ad":4, "Online Search":330, "Unknown Referral":64, "Unknown Professional Referral":17, Other:0, "Brand Ambassador":4, "Google Ad":93, "Health Care Professional":2, MYO:3},
   "2026-08": {total:1663, Parent:62, "Dental Office":362, "Airway Ambassador":51, Influencer:525, Podcast:168, Instagram:64, TikTok:0, Facebook:10, "Meta Ad":2, "Online Search":274, "Unknown Referral":39, "Unknown Professional Referral":13, Other:0, "Brand Ambassador":3, "Google Ad":89, "Health Care Professional":1},
   "2026-09": {total:1340, Parent:72, "Dental Office":291, "Airway Ambassador":31, Influencer:227, Podcast:284, Instagram:34, TikTok:2, Facebook:5, "Meta Ad":0, "Online Search":267, "Unknown Referral":50, "Unknown Professional Referral":7, Other:3, "Brand Ambassador":10, "Google Ad":55, MYO:2},
-  "2026-10": {total:1083, Parent:44, "Dental Office":269, "Airway Ambassador":35, Influencer:170, Podcast:126, Instagram:25, TikTok:5, Facebook:9, "Meta Ad":2, "Online Search":288, "Unknown Referral":54, "Unknown Professional Referral":17, Other:0, "Brand Ambassador":4, "Google Ad":30, "Health Care Professional":2, MYO:3},
-  "2026-11": {total:527, Parent:28, "Dental Office":144, "Airway Ambassador":13, Influencer:108, Podcast:61, Instagram:24, TikTok:1, Facebook:6, "Meta Ad":0, "Online Search":105, "Unknown Referral":8, "Unknown Professional Referral":8, Other:0, "Google Ad":18, "Health Care Professional":2, MYO:1},
+  "2026-10": {total:1079, Parent:44, "Dental Office":266, "Airway Ambassador":35, Influencer:170, Podcast:126, Instagram:25, TikTok:5, Facebook:9, "Meta Ad":2, "Online Search":287, "Unknown Referral":54, "Unknown Professional Referral":17, Other:0, "Brand Ambassador":4, "Google Ad":30, "Health Care Professional":2, MYO:3},
+  "2026-11": {total:1019, Parent:38, "Dental Office":280, "Airway Ambassador":35, Influencer:205, Podcast:112, Instagram:38, TikTok:2, Facebook:7, "Meta Ad":7, "Online Search":221, "Unknown Referral":21, "Unknown Professional Referral":13, Other:0, "Brand Ambassador":1, "Google Ad":34, "Health Care Professional":2, MYO:3},
 };
 
 /* ────── Current month projection ────── */
 // Update these when changing the current partial month
 const CURRENT_MONTH_KEY = '2026-11';
-const CURRENT_MONTH_DAYS_TRACKED = 16;
+const CURRENT_MONTH_DAYS_TRACKED = 30;
 const CURRENT_MONTH_DAYS_TOTAL = 30;
 
 function buildProjected(monthKey: string, daysTracked: number, daysTotal: number): { actual: RefMonth; projected: RefMonth } {

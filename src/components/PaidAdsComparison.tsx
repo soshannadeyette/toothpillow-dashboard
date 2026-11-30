@@ -12,22 +12,22 @@ const TP = {
 
 /* ════════════════════════════════════════════
    GOOGLE ADS — Salesforce Pipeline Data
-   Source: Salesforce "Google Ads 2026" export, November 24, 2026
+   Source: Salesforce "Google Ads 2026" export, November 30, 2026
    ════════════════════════════════════════════ */
 const GOOGLE_SF_PIPELINE = {
-  total: 882,
-  completed: 397,
-  waitingInfo: 482,
-  sentCheckout: 95,
-  sentToTxP: 18,
-  txpApproved: 5,
-  checkedOut: 63,
-  referredOut: 47,
-  closedLost: 167,
+  total: 894,
+  completed: 406,
+  waitingInfo: 487,
+  sentCheckout: 97,
+  sentToTxP: 19,
+  txpApproved: 6,
+  checkedOut: 64,
+  referredOut: 48,
+  closedLost: 168,
   tempHold: 5,
   denied: 0,
 };
-const GOOGLE_REVENUE = 117447;
+const GOOGLE_REVENUE = 119192;
 // Total Google Ads spend from daily data + prior months (Apr–Nov 2026)
 // Updated alongside PaidAds.tsx each data refresh
 const GOOGLE_TOTAL_SPEND = 85574;
@@ -35,7 +35,7 @@ const GOOGLE_TOTAL_SPEND = 85574;
 /* ════════════════════════════════════════════
    META ADS — Toothpillow Ads Account (569515626136665)
    Source: Meta Ads Manager (Maximum: Oct 24, 2023 – Nov 24, 2026)
-   + Salesforce "Meta Ads 2026" export, November 24, 2026
+   + Salesforce "Meta Ads 2026" export, November 30, 2026
    ════════════════════════════════════════════ */
 
 const META_MONTHLY = [

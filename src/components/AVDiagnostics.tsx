@@ -31,22 +31,22 @@ const TP = {
 };
 
 // ── Hardcoded data (source of truth) ──────────────────────────────────
-// Source: Salesforce "Waiting on Info Ratios" exports (H1+H2), November 16, 2026
+// Source: Salesforce "Waiting on Info Ratios" exports (H1+H2), November 30, 2026
 const AV_DATA = [
   { label: 'Oct 25', month: 10, year: 2025, traffic: 0, starts: 1, waiting: 0, submitted: 1, partial: false, period: 'full' as const },
   { label: 'Nov 25', month: 11, year: 2025, traffic: 0, starts: 1, waiting: 0, submitted: 1, partial: false, period: 'full' as const },
   { label: 'Dec 25', month: 12, year: 2025, traffic: 0, starts: 3, waiting: 0, submitted: 3, partial: false, period: 'full' as const },
-  { label: 'Jan 26', month: 1, year: 2026, traffic: 37320, starts: 1007, waiting: 0, submitted: 1007, partial: false, period: 'full' as const },
-  { label: 'Feb 26', month: 2, year: 2026, traffic: 51480, starts: 1194, waiting: 0, submitted: 1194, partial: false, period: 'full' as const },
-  { label: 'Mar 26', month: 3, year: 2026, traffic: 39218, starts: 1258, waiting: 0, submitted: 1258, partial: false, period: 'full' as const },
-  { label: 'Apr 26', month: 4, year: 2026, traffic: 30311, starts: 933, waiting: 0, submitted: 933, partial: false, period: 'full' as const },
-  { label: 'May 26', month: 5, year: 2026, traffic: 33031, starts: 906, waiting: 0, submitted: 906, partial: false, period: 'full' as const },
-  { label: 'Jun 26', month: 6, year: 2026, traffic: 36468, starts: 1230, waiting: 0, submitted: 1230, partial: false, period: 'full' as const },
-  { label: 'Jul 26', month: 7, year: 2026, traffic: 0, starts: 1556, waiting: 0, submitted: 1556, partial: false, period: 'full' as const },
-  { label: 'Aug 26', month: 8, year: 2026, traffic: 0, starts: 1297, waiting: 0, submitted: 1297, partial: false, period: 'full' as const },
-  { label: 'Sep 26', month: 9, year: 2026, traffic: 0, starts: 1061, waiting: 4, submitted: 1057, partial: false, period: 'full' as const },
-  { label: 'Oct 26', month: 10, year: 2026, traffic: 0, starts: 859, waiting: 2, submitted: 857, partial: false, period: 'full' as const },
-  { label: 'Nov 26', month: 11, year: 2026, traffic: 0, starts: 436, waiting: 36, submitted: 400, partial: true, period: 'partial' as const },
+  { label: 'Jan 26', month: 1, year: 2026, traffic: 37320, starts: 1105, waiting: 99, submitted: 1006, partial: false, period: 'full' as const },
+  { label: 'Feb 26', month: 2, year: 2026, traffic: 51480, starts: 2034, waiting: 840, submitted: 1194, partial: false, period: 'full' as const },
+  { label: 'Mar 26', month: 3, year: 2026, traffic: 39218, starts: 2159, waiting: 901, submitted: 1258, partial: false, period: 'full' as const },
+  { label: 'Apr 26', month: 4, year: 2026, traffic: 30311, starts: 1444, waiting: 511, submitted: 933, partial: false, period: 'full' as const },
+  { label: 'May 26', month: 5, year: 2026, traffic: 33031, starts: 1579, waiting: 673, submitted: 906, partial: false, period: 'full' as const },
+  { label: 'Jun 26', month: 6, year: 2026, traffic: 36468, starts: 1771, waiting: 541, submitted: 1230, partial: false, period: 'full' as const },
+  { label: 'Jul 26', month: 7, year: 2026, traffic: 0, starts: 2255, waiting: 699, submitted: 1556, partial: false, period: 'full' as const },
+  { label: 'Aug 26', month: 8, year: 2026, traffic: 0, starts: 2076, waiting: 779, submitted: 1297, partial: false, period: 'full' as const },
+  { label: 'Sep 26', month: 9, year: 2026, traffic: 0, starts: 1553, waiting: 492, submitted: 1061, partial: false, period: 'full' as const },
+  { label: 'Oct 26', month: 10, year: 2026, traffic: 0, starts: 1333, waiting: 473, submitted: 860, partial: false, period: 'full' as const },
+  { label: 'Nov 26', month: 11, year: 2026, traffic: 0, starts: 1378, waiting: 550, submitted: 828, partial: false, period: 'full' as const },
 ];
 
 // ── Same-week completion rate by weekly cohort (source of truth) ──────
@@ -107,17 +107,17 @@ const FUNNEL_DATA = [
   { label: 'Oct 25', waiting:   0, inReview:   0, checkout:    0, checkedOut:   0, closed:   1, onHold:  0 },
   { label: 'Nov 25', waiting:   0, inReview:   0, checkout:    0, checkedOut:   0, closed:   1, onHold:  0 },
   { label: 'Dec 25', waiting:   0, inReview:   0, checkout:    0, checkedOut:   0, closed:   3, onHold:  0 },
-  { label: 'Jan 26', waiting:   6, inReview:   0, checkout:    0, checkedOut: 305, closed: 680, onHold: 16 },
-  { label: 'Feb 26', waiting:   3, inReview:   0, checkout:    1, checkedOut: 328, closed: 836, onHold: 26 },
-  { label: 'Mar 26', waiting:   1, inReview:   1, checkout:    0, checkedOut: 407, closed: 824, onHold: 25 },
-  { label: 'Apr 26', waiting:   0, inReview:   0, checkout:    3, checkedOut: 279, closed: 636, onHold: 15 },
-  { label: 'May 26', waiting:   4, inReview:   0, checkout:    1, checkedOut: 222, closed: 663, onHold: 16 },
-  { label: 'Jun 26', waiting:   0, inReview:   0, checkout:    2, checkedOut: 305, closed: 900, onHold: 23 },
-  { label: 'Jul 26', waiting:   2, inReview:   0, checkout:  255, checkedOut: 367, closed: 886, onHold: 46 },
-  { label: 'Aug 26', waiting:  69, inReview:  10, checkout:  579, checkedOut: 282, closed: 319, onHold: 38 },
-  { label: 'Sep 26', waiting: 146, inReview:  35, checkout:  370, checkedOut: 256, closed: 236, onHold: 18 },
-  { label: 'Oct 26', waiting: 146, inReview: 160, checkout:  271, checkedOut: 143, closed: 127, onHold: 12 },
-  { label: 'Nov 26', waiting:  48, inReview: 326, checkout:   28, checkedOut:  16, closed:  14, onHold:  4 },
+  { label: 'Jan 26', waiting: 105, inReview:   1, checkout:    2, checkedOut: 316, closed: 707, onHold: 16 },
+  { label: 'Feb 26', waiting: 846, inReview:   1, checkout:   10, checkedOut: 366, closed: 936, onHold: 26 },
+  { label: 'Mar 26', waiting: 904, inReview:   6, checkout:   15, checkedOut: 446, closed: 859, onHold: 26 },
+  { label: 'Apr 26', waiting: 513, inReview:   3, checkout:   11, checkedOut: 271, closed: 613, onHold: 16 },
+  { label: 'May 26', waiting: 679, inReview:   4, checkout:   16, checkedOut: 225, closed: 666, onHold: 12 },
+  { label: 'Jun 26', waiting: 543, inReview:   1, checkout:   15, checkedOut: 301, closed: 868, onHold: 22 },
+  { label: 'Jul 26', waiting: 702, inReview:   7, checkout:  260, checkedOut: 354, closed: 850, onHold: 36 },
+  { label: 'Aug 26', waiting: 858, inReview:  15, checkout:  525, checkedOut: 292, closed: 344, onHold: 24 },
+  { label: 'Sep 26', waiting: 623, inReview:  32, checkout:  328, checkedOut: 283, closed: 249, onHold: 12 },
+  { label: 'Oct 26', waiting: 617, inReview:  96, checkout:  240, checkedOut: 198, closed: 152, onHold: 10 },
+  { label: 'Nov 26', waiting: 611, inReview: 425, checkout:  105, checkedOut:  89, closed:  47, onHold:  5 },
 ];
 
 // ── May daily data (source of truth) ─────────────────────────────────

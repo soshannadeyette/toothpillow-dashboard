@@ -117,7 +117,7 @@ const GOOGLE_ADS_FORM_STARTS: Record<string, number> = {
 // Sep 8-13 + Aug 24/31 corrections from Google Ads Report Editor "When your ads showed", September 14, 2026
 // Sep 29 â Oct 8 added from Google Ads Campaigns view (day-by-day), October 9, 2026
 // Oct 9 â Oct 12 added from Google Ads Campaigns view (day-by-day), October 13, 2026
-// Nov 2 â Nov 23 added from Google Ads AI Dashboards daily metrics, November 24, 2026
+// Nov 2 â Nov 23 added from Google Ads AI Dashboards daily metrics, November 30, 2026
 // submit/started/finished/treatment fields retained for the entry form only â
 // NOT used anywhere in this page's analysis (see Salesforce constants below instead).
 const GOOGLE_ADS_SEED: GoogleAdsDaily[] = [
@@ -309,45 +309,45 @@ function mergeWithSeed(apiData: GoogleAdsDaily[]): GoogleAdsDaily[] {
 
 /* ââââââââââââââââââââââââââââââââââââââââââââ
    DATA SOURCE 2: SALESFORCE (hardcoded constants)
-   Source: Salesforce "Google Ads 2026" export, November 24, 2026.
+   Source: Salesforce "Google Ads 2026" export, November 30, 2026.
    Note: Export filter includes "Up 1 equals Google Ads,Meta Ads"
    but AprâJun numbers are unchanged from Google-only pulls,
    so Meta contribution is negligible in those months.
    ââââââââââââââââââââââââââââââââââââââââââââ */
 
-// Pipeline totals â Salesforce export November 24, 2026
+// Pipeline totals â Salesforce export November 30, 2026
 const GOOGLE_SF_PIPELINE = {
-  total: 882,           // leads created (started form)
-  completed: 397,       // completed assessment (have PEF Completed date)
-  waitingInfo: 482,     // WAITING - Needs info (462) + Assessment On Hold-Non Responsive (15) + Assessment Sent-Non Responsive (5)
-  sentCheckout: 95,     // Sent Checkout Link (95)
-  sentToTxP: 18,        // Sent to TxP (11) + Treatment Consult Scheduled (4) + Waiting for TxP Assignment (3)
-  txpApproved: 5,
-  checkedOut: 63,
-  referredOut: 47,
-  closedLost: 167,      // Closed Lost (145) + Do Not Contact (22)
+  total: 894,           // leads created (started form)
+  completed: 406,       // completed assessment (have PEF Completed date)
+  waitingInfo: 487,     // WAITING - Needs info (465) + Assessment On Hold-Non Responsive (17) + Assessment Sent-Non Responsive (5)
+  sentCheckout: 97,     // Sent Checkout Link (97)
+  sentToTxP: 19,        // Sent to TxP (13) + Treatment Consult Scheduled (4) + Waiting for TxP Assignment (1) + Sent to Dr Ben (1)
+  txpApproved: 6,
+  checkedOut: 64,
+  referredOut: 48,
+  closedLost: 168,      // Closed Lost (146) + Do Not Contact (22)
   tempHold: 5,          // Temp Hold (3) + Sent Checkout Link - Temp Hold (1) + ON HOLD - No Doctor (1)
   denied: 0,
   formOpens: 0,
 };
 
-// Revenue from checkouts â 63 CHECKED OUT records
-// Source: Salesforce "Google Ads 2026" export, November 24, 2026
-const GOOGLE_REVENUE: number = 117447;
+// Revenue from checkouts â 64 CHECKED OUT records
+// Source: Salesforce "Google Ads 2026" export, November 30, 2026
+const GOOGLE_REVENUE: number = 119192;
 
 // Monthly breakdown from Salesforce â grouped by SUBMISSION date.
 // Checkouts/revenue = leads submitted that month that have checked out to date.
 // "completed" = records with PEF Completed date (assessment fully reviewed).
-// Source: Salesforce "Google Ads 2026" export, November 24, 2026
+// Source: Salesforce "Google Ads 2026" export, November 30, 2026
 const SF_MONTHLY: { month: string; monthKey: string; leads: number; completed: number; checkouts: number; revenue: number }[] = [
   { month: 'Apr 2026', monthKey: 'Apr 2026', leads: 20, completed: 20, checkouts: 2, revenue: 3291 },
   { month: 'May 2026', monthKey: 'May 2026', leads: 28, completed: 27, checkouts: 5, revenue: 8676 },
   { month: 'Jun 2026', monthKey: 'Jun 2026', leads: 81, completed: 80, checkouts: 17, revenue: 29377 },
-  { month: 'Jul 2026', monthKey: 'Jul 2026', leads: 91, completed: 90, checkouts: 13, revenue: 25792 },
+  { month: 'Jul 2026', monthKey: 'Jul 2026', leads: 93, completed: 90, checkouts: 13, revenue: 25792 },
   { month: 'Aug 2026', monthKey: 'Aug 2026', leads: 89, completed: 87, checkouts: 13, revenue: 25272 },
-  { month: 'Sep 2026', monthKey: 'Sep 2026', leads: 53, completed: 50, checkouts: 11, revenue: 20549 },
-  { month: 'Oct 2026', monthKey: 'Oct 2026', leads: 30, completed: 25, checkouts: 2, revenue: 4490 },
-  { month: 'Nov 2026', monthKey: 'Nov 2026', leads: 25, completed: 18, checkouts: 0, revenue: 0 },
+  { month: 'Sep 2026', monthKey: 'Sep 2026', leads: 55, completed: 50, checkouts: 12, revenue: 22294 },
+  { month: 'Oct 2026', monthKey: 'Oct 2026', leads: 30, completed: 28, checkouts: 2, revenue: 4490 },
+  { month: 'Nov 2026', monthKey: 'Nov 2026', leads: 34, completed: 23, checkouts: 0, revenue: 0 },
 ];
 
 /* ââââââââââââââââââââââââââââââââââââââââââââ
@@ -389,7 +389,7 @@ function getMaturity(ageDays: number): number {
 /* ââââââââââââââââââââââââââââââââââââââââââââ
    META ADS â Toothpillow Ads Account (569515626136665)
    Source: Meta Ads Manager (Maximum: Oct 24, 2023 â Nov 24, 2026)
-   + Salesforce "Meta Ads 2026" export, November 24, 2026
+   + Salesforce "Meta Ads 2026" export, November 30, 2026
    ââââââââââââââââââââââââââââââââââââââââââââ */
 
 // Monthly ad spend from Meta Ads Manager (all campaigns combined)
@@ -409,7 +409,7 @@ const META_MONTHLY = [
   { month: 'Nov 2026', spend: 197.57, leads: 0 },
 ];
 
-// Pipeline from Salesforce â "Meta Ads 2026" export, November 24, 2026
+// Pipeline from Salesforce â "Meta Ads 2026" export, November 30, 2026
 // Filter: Created Date 11/23/2023 to 11/24/2026, Up 1 = Meta Ads + old_Meta Ad variants
 const META_SF_PIPELINE = {
   total: 83,

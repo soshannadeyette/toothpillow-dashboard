@@ -36,18 +36,18 @@ const TP = {
    DATA — all from the HTML source of truth
    ════════════════════════════════════════════════════════════════════════ */
 
-// Source: synced from Monthly Submissions + LBT window subs (Nov 16, 2026)
+// Source: synced from Monthly Submissions + LBT window subs (Nov 30, 2026)
 const ambSubs: Record<string, number> = {
   '2023-01':9,'2023-02':20,'2023-03':10,'2023-04':15,'2023-05':14,'2023-06':218,'2023-07':81,'2023-08':15,'2023-09':22,'2023-10':16,'2023-11':22,'2023-12':22,
   '2024-01':14,'2024-02':15,'2024-03':29,'2024-04':33,'2024-05':32,'2024-06':24,'2024-07':35,'2024-08':48,'2024-09':72,'2024-10':33,'2024-11':40,'2024-12':67,
   '2025-01':60,'2025-02':70,'2025-03':66,'2025-04':60,'2025-05':47,'2025-06':46,'2025-07':29,'2025-08':48,'2025-09':39,'2025-10':42,'2025-11':39,'2025-12':29,
-  '2026-01':53,'2026-02':61,'2026-03':70,'2026-04':68,'2026-05':53,'2026-06':47,'2026-07':90,'2026-08':51,'2026-09':31,'2026-10':35,'2026-11':13,
+  '2026-01':53,'2026-02':62,'2026-03':70,'2026-04':68,'2026-05':53,'2026-06':47,'2026-07':91,'2026-08':51,'2026-09':31,'2026-10':35,'2026-11':35,
 };
 const infSubs: Record<string, number> = {
   '2023-05':2,'2023-09':1,'2023-10':6,'2023-11':293,'2023-12':1033,
   '2024-01':429,'2024-02':313,'2024-03':1587,'2024-04':557,'2024-05':638,'2024-06':1228,'2024-07':480,'2024-08':551,'2024-09':1113,'2024-10':486,'2024-11':355,'2024-12':512,
   '2025-01':511,'2025-02':601,'2025-03':516,'2025-04':502,'2025-05':428,'2025-06':327,'2025-07':894,'2025-08':431,'2025-09':285,'2025-10':267,'2025-11':484,'2025-12':270,
-  '2026-01':309,'2026-02':510,'2026-03':461,'2026-04':233,'2026-05':269,'2026-06':308,'2026-07':601,'2026-08':525,'2026-09':226,'2026-10':170,'2026-11':108,
+  '2026-01':309,'2026-02':511,'2026-03':462,'2026-04':234,'2026-05':269,'2026-06':308,'2026-07':601,'2026-08':525,'2026-09':227,'2026-10':170,'2026-11':205,
 };
 
 const newAddsAmb: Record<string, number> = {
@@ -70,9 +70,9 @@ const newAddsPod: Record<string, number> = {
   '2026-03':1,'2026-07':1,'2026-08':6,'2026-09':1,
 };
 
-const ambSubsYear: Record<number, number> = {2023:464, 2024:442, 2025:575, 2026:572};
-const infSubsYear: Record<number, number> = {2023:1335, 2024:8249, 2025:5516, 2026:3720};
-const combSubsYear: Record<number, number> = {2023:1799, 2024:8691, 2025:6091, 2026:4292};
+const ambSubsYear: Record<number, number> = {2023:464, 2024:442, 2025:575, 2026:596};
+const infSubsYear: Record<number, number> = {2023:1335, 2024:8249, 2025:5516, 2026:3821};
+const combSubsYear: Record<number, number> = {2023:1799, 2024:8691, 2025:6091, 2026:4417};
 const addsAmbYear: Record<number, number> = {2023:4, 2024:72, 2025:140, 2026:244};
 const addsInfYear: Record<number, number> = {2023:2, 2024:59, 2025:31, 2026:29};
 const addsPodYear: Record<number, number> = {2023:0, 2024:1, 2025:1, 2026:9};
@@ -85,11 +85,11 @@ const activeAmbByYear: Record<number, number> = {2023:24, 2024:85, 2025:127, 202
 const activeTotalByYear: Record<number, number> = {2023:30, 2024:145, 2025:209, 2026:253};
 
 const halfCarriedBy: Record<number, number> = {2023:1, 2024:2, 2025:5, 2026:6};
-const tenPlusByYear: Record<number, number> = {2023:8, 2024:40, 2025:55, 2026:47}; // 47 with >=10 subs as of Nov 16
+const tenPlusByYear: Record<number, number> = {2023:8, 2024:40, 2025:55, 2026:48}; // 48 with >=10 subs as of Nov 30
 // Mega-3 = top 3 producers by YTD volume
-// 2026: Shannon 747 + Lauren 610 + Sosh 263 = 1620; base = combSubs 4292 - 1620
-const mega3ByYear: Record<number, number> = {2023:1290, 2024:5935, 2025:1508, 2026:1620};
-const baseByYear: Record<number, number> = {2023:517, 2024:2898, 2025:4642, 2026:2672};
+// 2026: Shannon 756 + Lauren 622 + Sosh 267 = 1645; base = combSubs 4417 - 1645
+const mega3ByYear: Record<number, number> = {2023:1290, 2024:5935, 2025:1508, 2026:1645};
+const baseByYear: Record<number, number> = {2023:517, 2024:2898, 2025:4642, 2026:2772};
 
 // Dynamic annualization: complete months + fractional current month
 const _now = new Date();
@@ -111,7 +111,7 @@ const recruit26: {label:string; amb:number; inf:number; pod:number; accent:strin
   {label:'Aug', amb:35, inf:1, pod:6, accent:'#D6E5F7'},
   {label:'Sep', amb:14, inf:2, pod:1, accent:'#8CD1C8'},
   {label:'Oct', amb:57, inf:1, pod:0, accent:'#3A6EA4'},
-  {label:'Nov', amb:6, inf:1, pod:0, accent:'#FDBE67', tag:'partial'},
+  {label:'Nov', amb:6, inf:1, pod:0, accent:'#FDBE67'},
 ];
 
 const concRows = [
@@ -122,7 +122,7 @@ const concRows = [
 ];
 
 // Top 3 producers by month — from LBT H1+H2 exports for each year
-// Source: LBT 2024 H1+H2, 2025 H1+H2, 2026 H1+H2, all exported 2026-11-16
+// Source: LBT 2024 H1+H2, 2025 H1+H2, 2026 H1+H2, all exported 2026-11-30
 type Top3Entry = {
   month: string; label: string; total: number;
   p1: {name: string; count: number};
@@ -168,108 +168,109 @@ const TOP3_MONTHLY: Top3Entry[] = [
   {month:'2026-08',label:'Aug',total:576,p1:{name:'Shannon Tripp',count:296},p2:{name:'Lauren Johnson',count:43},p3:{name:'Emily Boazman',count:25},rest:212},
   {month:'2026-09',label:'Sep',total:257,p1:{name:'Shannon Tripp',count:89},p2:{name:'Lauren Johnson',count:25},p3:{name:'Amy Bernhard',count:17},rest:126},
   {month:'2026-10',label:'Oct',total:205,p1:{name:'Lauren Johnson',count:38},p2:{name:'Shannon Tripp',count:36},p3:{name:'Mary Catherine Oechslin',count:9},rest:122},
-  {month:'2026-11',label:'Nov',total:121,p1:{name:'Jasyra Santiago-Hines',count:19},p2:{name:'Emily Boazman',count:17},p3:{name:'Shannon Tripp',count:14},rest:71},
+  {month:'2026-11',label:'Nov',total:240,p1:{name:'Emily Boazman',count:44},p2:{name:'Lauren Johnson',count:24},p3:{name:'Shannon Tripp',count:24},rest:148},
 ];
 
 // Top producers — 3-year history (2024 from H1+H2 LBT exports, 2025+2026 from moversData)
 // Source: 2024 H1 LBT (Jan 1-Jul 18) + H2 LBT (Jul 18-Dec 31), overlap deduped on 7/18
 const PRODUCER_HISTORY: {name:string; y24:number; y25:number; y26:number; type:string}[] = [
-  {name:'Shannon Tripp',         y24:0,    y25:866,  y26:747,  type:'Inf'},
-  {name:'Lauren Johnson NNM',    y24:2956, y25:831,  y26:610,  type:'Inf'},
-  {name:'Soshanna Salsman',      y24:299,  y25:914,  y26:263,  type:'Inf'},
-  {name:'Kendra Needham',        y24:1851, y25:386,  y26:191,  type:'Inf'},
-  {name:'Amy Bernhard',          y24:0,    y25:112,  y26:169,  type:'Inf'},
-  {name:'Jeff Cruz',             y24:259,  y25:84,   y26:150,  type:'Inf'},
-  {name:'Melody Brandon',        y24:137,  y25:123,  y26:138,  type:'Inf'},
+  {name:'Shannon Tripp',         y24:0,    y25:866,  y26:756,  type:'Inf'},
+  {name:'Lauren Johnson NNM',    y24:2956, y25:831,  y26:622,  type:'Inf'},
+  {name:'Soshanna Salsman',      y24:299,  y25:914,  y26:267,  type:'Inf'},
+  {name:'Kendra Needham',        y24:1851, y25:386,  y26:196,  type:'Inf'},
+  {name:'Amy Bernhard',          y24:0,    y25:112,  y26:174,  type:'Inf'},
+  {name:'Jeff Cruz',             y24:259,  y25:84,   y26:151,  type:'Inf'},
+  {name:'Emily Boazman',         y24:0,    y25:0,    y26:150,  type:'Inf'},
+  {name:'Melody Brandon',        y24:137,  y25:123,  y26:143,  type:'Inf'},
+  {name:'Jasyra Santiago-Hines', y24:100,  y25:57,   y26:140,  type:'Inf'},
   {name:'Ginny Yurich',          y24:1110, y25:291,  y26:134,  type:'Inf'},
-  {name:'Jasyra Santiago-Hines', y24:100,  y25:57,   y26:136,  type:'Inf'},
-  {name:'Eden Lee',              y24:25,   y25:185,  y26:118,  type:'Inf'},
-  {name:'Emily Boazman',         y24:0,    y25:0,    y26:123,  type:'Inf'},
+  {name:'Eden Lee',              y24:25,   y25:185,  y26:119,  type:'Inf'},
   {name:'Ellen Fisher',          y24:40,   y25:53,   y26:73,   type:'Inf'},
-  {name:'Taylor Kulik',          y24:156,  y25:103,  y26:69,   type:'Inf'},
-  {name:'Lauren Stadler',        y24:46,   y25:93,   y26:54,   type:'Inf'},
-  {name:'Amy Erickson',          y24:141,  y25:51,   y26:48,   type:'Inf'},
+  {name:'Taylor Kulik',          y24:156,  y25:103,  y26:70,   type:'Inf'},
+  {name:'Lauren Stadler',        y24:46,   y25:93,   y26:56,   type:'Inf'},
+  {name:'Amy Erickson',          y24:141,  y25:51,   y26:49,   type:'Inf'},
+  {name:'Eryn Carroll NMM',      y24:144,  y25:104,  y26:38,   type:'Inf'},
   {name:'Thuy Improta',          y24:204,  y25:245,  y26:36,   type:'Inf'},
-  {name:'Eryn Carroll NMM',      y24:144,  y25:104,  y26:36,   type:'Inf'},
-  {name:'Erin Wilkins',          y24:285,  y25:111,  y26:26,   type:'Inf'},
+  {name:'Wendy Ostapuk',         y24:85,   y25:104,  y26:28,   type:'Inf'},
+  {name:'Erin Wilkins',          y24:285,  y25:111,  y26:27,   type:'Inf'},
   {name:'Devon Kuntzman',        y24:133,  y25:90,   y26:25,   type:'Inf'},
-  {name:'Wendy Ostapuk',         y24:85,   y25:104,  y26:27,   type:'Inf'},
 ];
 
 // Top-5 concentration by year (% of total amb+inf submissions from top 5 producers)
-// 2024: 8,722 total → top 5 = 74.7%  2025: 6,105 total → top 5 = 64.9%  2026: 4,292 YTD → top 5 = 46.1%
+// 2024: 8,722 total → top 5 = 74.7%  2025: 6,105 total → top 5 = 64.9%  2026: 4,417 YTD → top 5 = 45.6%
 const TOP5_CONCENTRATION: {year:number; top5Pct:number; restPct:number; top5:number; rest:number; total:number; names:string}[] = [
   {year:2024, top5Pct:74.7, restPct:25.3, top5:6513, rest:2209, total:8722, names:'Lauren, Kendra, Ginny, Sosh, Erin W.'},
   {year:2025, top5Pct:64.9, restPct:35.1, top5:3962, rest:2143, total:6105, names:'Sosh, Shannon, Lauren, Kendra, Ginny'},
-  {year:2026, top5Pct:46.1, restPct:53.9, top5:1980, rest:2312, total:4292, names:'Shannon, Lauren, Sosh, Kendra, Amy B.'},
+  {year:2026, top5Pct:45.6, restPct:54.4, top5:2015, rest:2402, total:4417, names:'Shannon, Lauren, Sosh, Kendra, Amy B.'},
 ];
 
-// Updated from Salesforce Launch Bonus Tracker export 2026-11-16
-// Source: LB Tracker combined H1 (Jan-Jun30) + H2 (Jul1-Nov16), exported 2026-11-16
+// Updated from Salesforce Launch Bonus Tracker export 2026-11-30
+// Source: LB Tracker combined H1 (Jan-Jun30) + H2 (Jul1-Nov30), exported 2026-11-30
 const moversData: Record<string, {y25:number; y26:number; type:string}> = {
-  'Shannon Tripp':        {y25:866,  y26:747, type:'Inf'},
-  'Lauren Johnson NNM':   {y25:831,  y26:610, type:'Inf'},
-  'Soshanna Salsman':     {y25:914,  y26:263, type:'Inf'},
-  'Kendra Needham':       {y25:386,  y26:191, type:'Inf'},
-  'Amy Bernhard':         {y25:112,  y26:169, type:'Inf'},
-  'Jeff Cruz Talia_likeitis': {y25:84, y26:150, type:'Inf'},
-  'Melody Brandon':       {y25:123,  y26:138, type:'Inf'},
+  'Shannon Tripp':        {y25:866,  y26:756, type:'Inf'},
+  'Lauren Johnson NNM':   {y25:831,  y26:622, type:'Inf'},
+  'Soshanna Salsman':     {y25:914,  y26:267, type:'Inf'},
+  'Kendra Needham':       {y25:386,  y26:196, type:'Inf'},
+  'Amy Bernhard':         {y25:112,  y26:174, type:'Inf'},
+  'Jeff Cruz Talia_likeitis': {y25:84, y26:151, type:'Inf'},
+  'Emily Boazman':        {y25:0,    y26:150, type:'Inf'},
+  'Melody Brandon':       {y25:123,  y26:143, type:'Inf'},
+  'Jasyra Santiago-Hines':{y25:57,   y26:140, type:'Inf'},
   'Ginny Yurich':         {y25:291,  y26:134, type:'Inf'},
-  'Jasyra Santiago-Hines':{y25:57,   y26:136, type:'Inf'},
-  'Eden Lee loverlees':   {y25:185,  y26:118, type:'Inf'},
-  'Emily Boazman':        {y25:0,    y26:123, type:'Inf'},
+  'Eden Lee loverlees':   {y25:185,  y26:119, type:'Inf'},
   'Ellen Fisher':         {y25:53,   y26:73,  type:'Inf'},
-  'Taylor Kulik':         {y25:103,  y26:69,  type:'Inf'},
-  'Lauren Stadler':       {y25:93,   y26:54,  type:'Inf'},
-  'Carly Brown':          {y25:0,    y26:49,  type:'Inf'},
+  'Taylor Kulik':         {y25:103,  y26:70,  type:'Inf'},
+  'Lauren Stadler':       {y25:93,   y26:56,  type:'Inf'},
+  'Carly Brown':          {y25:0,    y26:50,  type:'Inf'},
+  'Amy Erickson':         {y25:51,   y26:49,  type:'Inf'},
   'Katelyn Alsop (James)':{y25:0,    y26:48,  type:'Inf'},
-  'Amy Erickson':         {y25:51,   y26:48,  type:'Inf'},
-  'Hilary Fritsch*':      {y25:0,    y26:43,  type:'Inf'},
-  'Eryn Carroll NMM':     {y25:104,  y26:36,  type:'Inf'},
-  'Thuy Improta *ministry*':{y25:245,y26:36,  type:'Inf'},
+  'Hilary Fritsch*':      {y25:0,    y26:45,  type:'Inf'},
+  'Eryn Carroll NMM':     {y25:104,  y26:38,  type:'Inf'},
   'Melina Moses':         {y25:28,   y26:36,  type:'Amb'},
-  'Mary Catherine Oechslin':{y25:0,  y26:34,  type:'Inf'},
+  'Thuy Improta *ministry*':{y25:245,y26:36,  type:'Inf'},
+  'Mary Catherine Oechslin':{y25:0,  y26:36,  type:'Inf'},
+  'Ashley Turner':        {y25:39,   y26:33,  type:'Inf'},
   'Hayley Lombard':       {y25:0,    y26:32,  type:'Inf'},
-  'Ashley Turner':        {y25:39,   y26:31,  type:'Inf'},
-  'Wendy Ostapuk':        {y25:104,  y26:27,  type:'Inf'},
+  'Wendy Ostapuk':        {y25:104,  y26:28,  type:'Inf'},
+  'Erin Wilkins':         {y25:111,  y26:27,  type:'Inf'},
   'Jennie Hoglund':       {y25:29,   y26:26,  type:'Inf'},
-  'Erin Wilkins':         {y25:111,  y26:26,  type:'Inf'},
   'Devon Kuntzman':       {y25:90,   y26:25,  type:'Inf'},
   'Alicia Nussbaum':      {y25:0,    y26:21,  type:'Amb'},
-  'Taylor Moran':         {y25:62,   y26:20,  type:'Inf'},
-  'Taylor Weimar':        {y25:0,    y26:19,  type:'Inf'},
+  'Taylor Moran':         {y25:62,   y26:22,  type:'Inf'},
+  'Taylor Weimar':        {y25:0,    y26:20,  type:'Inf'},
   'Michelle Keijner':     {y25:13,   y26:20,  type:'Amb'},
   'Amy Migdalia Williams':{y25:0,    y26:18,  type:'Inf'},
+  'Elise Hylden':         {y25:20,   y26:17,  type:'Amb'},
   'Hillary Ha':           {y25:0,    y26:14,  type:'Amb'},
-  'Elise Hylden':         {y25:20,   y26:16,  type:'Amb'},
+  'Christina Franco':     {y25:0,    y26:14,  type:'Inf'},
+  'Karyna Cast Korotkykh':{y25:24,   y26:14,  type:'Amb'},
   'Laura Manns':          {y25:0,    y26:13,  type:'Amb'},
   'Courtland Nall':       {y25:10,   y26:13,  type:'Amb'},
-  'Christina Franco':     {y25:0,    y26:14,  type:'Inf'},
-  'Karyna Cast Korotkykh':{y25:24,   y26:13,  type:'Amb'},
-  'Dr. Ameet Trivedi':    {y25:105,  y26:12,  type:'Inf'},
-  'Lexi Fitzgerald':      {y25:0,    y26:11,  type:'Inf'},
+  'Dr. Ameet Trivedi':    {y25:105,  y26:13,  type:'Inf'},
   'Rachel Jayroe':        {y25:0,    y26:13,  type:'Amb'},
-  'Lauren Peter':         {y25:37,   y26:10,  type:'Amb'},
+  'Lexi Fitzgerald':      {y25:0,    y26:11,  type:'Inf'},
+  'Juanique Grover':      {y25:0,    y26:11,  type:'Inf'},
   'Carly Hartwig':        {y25:0,    y26:11,  type:'Inf'},
-  'Brianna Reiser':       {y25:22,   y26:10,  type:'Amb'},
+  'Brianna Reiser':       {y25:22,   y26:11,  type:'Amb'},
+  'Lauren Peter':         {y25:37,   y26:10,  type:'Amb'},
   'Taylor Dukes':         {y25:0,    y26:10,  type:'Inf'},
-  'Juanique Grover':      {y25:0,    y26:9,   type:'Inf'},
-  'Janell Hampton':       {y25:0,    y26:9,   type:'Amb'},
-  'Jessi Meeks':          {y25:0,    y26:8,   type:'Amb'},
-  'Megan Crivelli':       {y25:0,    y26:8,   type:'Amb'},
+  'Janell Hampton':       {y25:0,    y26:10,  type:'Amb'},
+  'Megan Crivelli':       {y25:0,    y26:9,   type:'Amb'},
+  'Allie Buquet':         {y25:0,    y26:8,   type:'Amb'},
   'Jessica Haizman':      {y25:0,    y26:8,   type:'Inf'},
+  'Jessi Meeks':          {y25:0,    y26:8,   type:'Amb'},
+  'Tania O\'Donnell':     {y25:0,    y26:8,   type:'Amb'},
   'Anna Brayton riseandclimb':{y25:0,y26:8,   type:'Amb'},
   'Jennee Guerrero':      {y25:0,    y26:8,   type:'Amb'},
+  'Lori Beth Auldridge':  {y25:0,    y26:8,   type:'Amb'},
   'Julia Lee':            {y25:0,    y26:8,   type:'Amb'},
   'Craig Clayton':        {y25:0,    y26:8,   type:'Inf'},
-  'Sara Lininger':        {y25:0,    y26:7,   type:'Inf'},
-  'Tania O\'Donnell':     {y25:0,    y26:7,   type:'Amb'},
-  'Kelsey Tweeton':       {y25:0,    y26:7,   type:'Amb'},
   'Kelsey Sem':           {y25:0,    y26:7,   type:'Inf'},
+  'Ashlee Boyson':        {y25:0,    y26:7,   type:'Inf'},
+  'Kelsey Tweeton':       {y25:0,    y26:7,   type:'Amb'},
   'Jordan Schoen':        {y25:0,    y26:7,   type:'Amb'},
   'Laura Bruner':         {y25:0,    y26:7,   type:'Amb'},
-  'Lori Beth Auldridge':  {y25:0,    y26:7,   type:'Amb'},
-  'Ashlee Boyson':        {y25:0,    y26:7,   type:'Inf'},
+  'Sara Lininger':        {y25:0,    y26:7,   type:'Inf'},
   'Bodybybree':           {y25:0,    y26:7,   type:'Inf'},
   'Bailey King':          {y25:0,    y26:6,   type:'Amb'},
   'Emily Morrow':         {y25:31,   y26:6,   type:'Inf'},
@@ -334,28 +335,28 @@ const LAUNCH_BONUS_PAYOUTS: {month:string; payouts:{name:string;amount:number;ti
 ];
 
 const launchBonusData: {name:string;bonusSubs:number;tier:number;earned:number;paid:number;winStart:string;winEnd:string;tier1Date?:string;tier2Date?:string;is2026?:boolean;omit?:boolean;pendingPayout?:boolean}[] = [
-  {name:'Shannon Tripp',bonusSubs:540,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'04/21',tier2Date:'05/26'},
-  {name:'Lauren Johnson NNM',bonusSubs:495,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'04/27',tier2Date:'06/11'},
-  {name:'Soshanna Salsman',bonusSubs:142,tier:2,earned:1250,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'04/25',tier2Date:'05/28',omit:true},
-  {name:'Emily Boazman',bonusSubs:120,tier:2,earned:1250,paid:1250,winStart:'04/02/2026',winEnd:'12/31/2026',tier1Date:'05/24',tier2Date:'06/26',is2026:true},
-  {name:'Eden Lee loverlees',bonusSubs:87,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'07/10',tier2Date:'07/30'},
-  {name:'Amy Bernhard',bonusSubs:88,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'06/03',tier2Date:'07/29'},
-  {name:'Kendra Needham',bonusSubs:80,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'05/14',tier2Date:'07/13'},
-  {name:'Jasyra Santiago-Hines',bonusSubs:84,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'06/10',tier2Date:'08/24'},
-  {name:'Melody Brandon',bonusSubs:74,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'06/08',tier2Date:'08/03'},
+  {name:'Shannon Tripp',bonusSubs:549,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'04/21',tier2Date:'05/26'},
+  {name:'Lauren Johnson NNM',bonusSubs:507,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'04/27',tier2Date:'06/11'},
+  {name:'Soshanna Salsman',bonusSubs:146,tier:2,earned:1250,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'04/25',tier2Date:'05/28',omit:true},
+  {name:'Emily Boazman',bonusSubs:147,tier:2,earned:1250,paid:1250,winStart:'04/02/2026',winEnd:'12/31/2026',tier1Date:'05/24',tier2Date:'06/26',is2026:true},
+  {name:'Amy Bernhard',bonusSubs:93,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'06/03',tier2Date:'07/29'},
+  {name:'Eden Lee loverlees',bonusSubs:88,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'07/10',tier2Date:'07/30'},
+  {name:'Jasyra Santiago-Hines',bonusSubs:88,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'06/10',tier2Date:'08/24'},
+  {name:'Kendra Needham',bonusSubs:85,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'05/14',tier2Date:'07/13'},
+  {name:'Melody Brandon',bonusSubs:79,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'06/08',tier2Date:'08/03'},
   {name:'Ginny Yurich',bonusSubs:76,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'06/02',tier2Date:'08/31'},
-  {name:'Jeff Cruz Talia_likeitis',bonusSubs:65,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'05/19',tier2Date:'07/31'},
-  {name:'Carly Brown',bonusSubs:48,tier:1,earned:250,paid:250,winStart:'04/21/2026',winEnd:'12/31/2026',tier1Date:'06/26',is2026:true},
+  {name:'Jeff Cruz Talia_likeitis',bonusSubs:66,tier:2,earned:1250,paid:1250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'05/19',tier2Date:'07/31'},
+  {name:'Carly Brown',bonusSubs:49,tier:1,earned:250,paid:250,winStart:'04/21/2026',winEnd:'12/31/2026',tier1Date:'06/26',is2026:true},
   {name:'Katelyn Alsop (James)',bonusSubs:48,tier:1,earned:250,paid:250,winStart:'01/19/2026',winEnd:'12/31/2026',tier1Date:'02/21',is2026:true},
-  {name:'Hilary Fritsch*',bonusSubs:41,tier:1,earned:250,paid:250,winStart:'05/08/2026',winEnd:'12/31/2026',tier1Date:'07/31',is2026:true},
-  {name:'Taylor Kulik',bonusSubs:34,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'07/25'},
+  {name:'Hilary Fritsch*',bonusSubs:43,tier:1,earned:250,paid:250,winStart:'05/08/2026',winEnd:'12/31/2026',tier1Date:'07/31',is2026:true},
+  {name:'Taylor Kulik',bonusSubs:35,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'07/25'},
+  {name:'Lauren Stadler',bonusSubs:33,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'09/11'},
   {name:'Hayley Lombard',bonusSubs:32,tier:1,earned:250,paid:250,winStart:'05/19/2026',winEnd:'12/31/2026',tier1Date:'07/16',is2026:true},
-  {name:'Lauren Stadler',bonusSubs:31,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'09/11'},
+  {name:'Mary Catherine Oechslin momnp',bonusSubs:31,tier:1,earned:250,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'10/16'},
   {name:'Melina Moses',bonusSubs:30,tier:1,earned:250,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'10/01'},
-  {name:'Mary Catherine Oechslin momnp',bonusSubs:29,tier:1,earned:250,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'10/16'},
-  {name:'Eryn Carroll (natural minded momma)',bonusSubs:27,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'09/27'},
-  {name:'Amy Erickson',bonusSubs:27,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'09/14'},
-  {name:'Wendy Ostapuk toxinfreeish',bonusSubs:25,tier:1,earned:250,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'10/30'},
+  {name:'Eryn Carroll (natural minded momma)',bonusSubs:29,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'09/27'},
+  {name:'Amy Erickson',bonusSubs:28,tier:1,earned:250,paid:250,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'09/14'},
+  {name:'Wendy Ostapuk toxinfreeish',bonusSubs:26,tier:1,earned:250,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026',tier1Date:'10/30'},
   {name:'Ellen Fisher',bonusSubs:23,tier:0,earned:0,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026'},
   {name:'Alicia Nussbaum',bonusSubs:21,tier:0,earned:0,paid:0,winStart:'07/06/2026',winEnd:'12/31/2026',is2026:true},
   {name:'Thuy Improta *ministry*',bonusSubs:21,tier:0,earned:0,paid:0,winStart:'04/01/2026',winEnd:'12/31/2026'},
