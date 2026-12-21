@@ -23,6 +23,7 @@ export interface GoogleAdsDaily {
   started: number;
   finished: number;
   treatment: number;
+  conversions?: number;
   created_at?: string;
   updated_at?: string;
 }
