@@ -55,7 +55,7 @@ const GOOGLE_ADS_PRIOR_MONTHS: { month: string; year: number; monthIdx: number; 
 ];
 
 // Google Ads daily Salesforce leads by submission date (source: Google Ads Salesforce export)
-// Source: SOSH Google Ads 2026-11-24 export, "Date: Submission" column
+// Source: SOSH Google Ads 2026-12-09 export, "Date: Submission" column
 // Update this array each time a new Google Ads Salesforce export is uploaded
 const GOOGLE_ADS_DAILY_LEADS: Record<string, number> = {
   '2026-04-07':2,'2026-04-10':1,'2026-04-11':1,'2026-04-13':2,'2026-04-18':2,'2026-04-19':2,'2026-04-20':1,
@@ -87,7 +87,8 @@ const GOOGLE_ADS_DAILY_LEADS: Record<string, number> = {
   '2026-10-24':2,'2026-10-25':2,'2026-10-27':1,'2026-10-28':2,'2026-10-29':1,
   '2026-11-01':1,'2026-11-03':2,'2026-11-04':3,'2026-11-07':1,'2026-11-08':1,'2026-11-10':2,'2026-11-11':2,
   '2026-11-12':1,'2026-11-13':3,'2026-11-14':1,'2026-11-16':1,'2026-11-18':2,'2026-11-19':2,'2026-11-21':1,
-  '2026-11-23':2,
+  '2026-11-23':2,'2026-11-24':2,'2026-11-25':2,'2026-11-26':3,'2026-11-27':2,'2026-11-30':2,
+  '2026-12-02':1,'2026-12-03':2,'2026-12-05':3,'2026-12-08':1,
 };
 
 // Google Ads daily form starts (Google's conversion tracking â HIPAA-limited, counts assessment starts)
@@ -118,6 +119,7 @@ const GOOGLE_ADS_FORM_STARTS: Record<string, number> = {
 // Sep 29 â Oct 8 added from Google Ads Campaigns view (day-by-day), October 9, 2026
 // Oct 9 â Oct 12 added from Google Ads Campaigns view (day-by-day), October 13, 2026
 // Nov 2 â Nov 23 added from Google Ads AI Dashboards daily metrics, November 30, 2026
+// Nov 24 â Dec 8 added from Google Ads Report Editor daily metrics, December 9, 2026
 // submit/started/finished/treatment fields retained for the entry form only â
 // NOT used anywhere in this page's analysis (see Salesforce constants below instead).
 const GOOGLE_ADS_SEED: GoogleAdsDaily[] = [
@@ -297,6 +299,21 @@ const GOOGLE_ADS_SEED: GoogleAdsDaily[] = [
   { date: '2026-11-21', spend: 87.85, clicks: 76, impressions: 962, submit: 0, started: 0, finished: 0, treatment: 0 },
   { date: '2026-11-22', spend: 114.42, clicks: 81, impressions: 1173, submit: 0, started: 0, finished: 0, treatment: 0 },
   { date: '2026-11-23', spend: 100.32, clicks: 86, impressions: 829, submit: 0, started: 0, finished: 0, treatment: 0 },
+  { date: '2026-11-24', spend: 83.29, clicks: 75, impressions: 1103, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 12.50 },
+  { date: '2026-11-25', spend: 100.23, clicks: 76, impressions: 1222, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 9.50 },
+  { date: '2026-11-26', spend: 99.82, clicks: 76, impressions: 729, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 11.50 },
+  { date: '2026-11-27', spend: 98.89, clicks: 73, impressions: 852, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 9.00 },
+  { date: '2026-11-28', spend: 99.98, clicks: 75, impressions: 951, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 8.00 },
+  { date: '2026-11-29', spend: 102.22, clicks: 74, impressions: 813, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 6.00 },
+  { date: '2026-11-30', spend: 89.53, clicks: 77, impressions: 829, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 5.00 },
+  { date: '2026-12-01', spend: 101.53, clicks: 83, impressions: 993, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 9.00 },
+  { date: '2026-12-02', spend: 101.89, clicks: 83, impressions: 1166, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 10.00 },
+  { date: '2026-12-03', spend: 102.01, clicks: 85, impressions: 1057, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 8.00 },
+  { date: '2026-12-04', spend: 71.39, clicks: 63, impressions: 928, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 8.00 },
+  { date: '2026-12-05', spend: 111.21, clicks: 83, impressions: 1018, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 9.00 },
+  { date: '2026-12-06', spend: 90.10, clicks: 69, impressions: 942, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 7.00 },
+  { date: '2026-12-07', spend: 103.90, clicks: 74, impressions: 1173, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 7.00 },
+  { date: '2026-12-08', spend: 106.65, clicks: 80, impressions: 1204, submit: 0, started: 0, finished: 0, treatment: 0, conversions: 12.00 },
 ];
 
 // Merge seed data with Supabase data (seed wins on conflict â hardcoded is source of truth)
@@ -309,45 +326,46 @@ function mergeWithSeed(apiData: GoogleAdsDaily[]): GoogleAdsDaily[] {
 
 /* ââââââââââââââââââââââââââââââââââââââââââââ
    DATA SOURCE 2: SALESFORCE (hardcoded constants)
-   Source: Salesforce "Google Ads 2026" export, November 30, 2026.
+   Source: Salesforce "Google Ads 2026" export, December 9, 2026.
    Note: Export filter includes "Up 1 equals Google Ads,Meta Ads"
    but AprâJun numbers are unchanged from Google-only pulls,
    so Meta contribution is negligible in those months.
    ââââââââââââââââââââââââââââââââââââââââââââ */
 
-// Pipeline totals â Salesforce export November 30, 2026
+// Pipeline totals â Salesforce export December 9, 2026
 const GOOGLE_SF_PIPELINE = {
-  total: 894,           // leads created (started form)
-  completed: 406,       // completed assessment (have PEF Completed date)
-  waitingInfo: 487,     // WAITING - Needs info (465) + Assessment On Hold-Non Responsive (17) + Assessment Sent-Non Responsive (5)
-  sentCheckout: 97,     // Sent Checkout Link (97)
-  sentToTxP: 19,        // Sent to TxP (13) + Treatment Consult Scheduled (4) + Waiting for TxP Assignment (1) + Sent to Dr Ben (1)
-  txpApproved: 6,
-  checkedOut: 64,
-  referredOut: 48,
-  closedLost: 168,      // Closed Lost (146) + Do Not Contact (22)
-  tempHold: 5,          // Temp Hold (3) + Sent Checkout Link - Temp Hold (1) + ON HOLD - No Doctor (1)
+  total: 919,           // leads created (started form)
+  completed: 419,       // completed assessment (have PEF Completed date)
+  waitingInfo: 502,     // WAITING - Needs info (481) + Assessment On Hold-Non Responsive (16) + Assessment Sent-Non Responsive (5)
+  sentCheckout: 103,    // Sent Checkout Link (103)
+  sentToTxP: 17,        // Sent to TxP (9) + Treatment Consult Scheduled (7) + Waiting for TxP Assignment (1)
+  txpApproved: 1,
+  checkedOut: 66,
+  referredOut: 49,
+  closedLost: 177,      // Closed Lost (154) + Do Not Contact (23)
+  tempHold: 4,          // Temp Hold (2) + Sent Checkout Link - Temp Hold (1) + ON HOLD - No Doctor (1)
   denied: 0,
   formOpens: 0,
 };
 
-// Revenue from checkouts â 64 CHECKED OUT records
+// Revenue from checkouts â 66 CHECKED OUT records
 // Source: Salesforce "Google Ads 2026" export, November 30, 2026
-const GOOGLE_REVENUE: number = 119192;
+const GOOGLE_REVENUE: number = 122034;
 
 // Monthly breakdown from Salesforce â grouped by SUBMISSION date.
 // Checkouts/revenue = leads submitted that month that have checked out to date.
 // "completed" = records with PEF Completed date (assessment fully reviewed).
-// Source: Salesforce "Google Ads 2026" export, November 30, 2026
+// Source: Salesforce "Google Ads 2026" export, December 9, 2026
 const SF_MONTHLY: { month: string; monthKey: string; leads: number; completed: number; checkouts: number; revenue: number }[] = [
   { month: 'Apr 2026', monthKey: 'Apr 2026', leads: 20, completed: 20, checkouts: 2, revenue: 3291 },
   { month: 'May 2026', monthKey: 'May 2026', leads: 28, completed: 27, checkouts: 5, revenue: 8676 },
-  { month: 'Jun 2026', monthKey: 'Jun 2026', leads: 81, completed: 80, checkouts: 17, revenue: 29377 },
-  { month: 'Jul 2026', monthKey: 'Jul 2026', leads: 93, completed: 90, checkouts: 13, revenue: 25792 },
+  { month: 'Jun 2026', monthKey: 'Jun 2026', leads: 81, completed: 80, checkouts: 17, revenue: 29178 },
+  { month: 'Jul 2026', monthKey: 'Jul 2026', leads: 91, completed: 90, checkouts: 13, revenue: 25792 },
   { month: 'Aug 2026', monthKey: 'Aug 2026', leads: 89, completed: 87, checkouts: 13, revenue: 25272 },
-  { month: 'Sep 2026', monthKey: 'Sep 2026', leads: 55, completed: 50, checkouts: 12, revenue: 22294 },
+  { month: 'Sep 2026', monthKey: 'Sep 2026', leads: 53, completed: 50, checkouts: 12, revenue: 22294 },
   { month: 'Oct 2026', monthKey: 'Oct 2026', leads: 30, completed: 28, checkouts: 2, revenue: 4490 },
-  { month: 'Nov 2026', monthKey: 'Nov 2026', leads: 34, completed: 23, checkouts: 0, revenue: 0 },
+  { month: 'Nov 2026', monthKey: 'Nov 2026', leads: 36, completed: 33, checkouts: 2, revenue: 3041 },
+  { month: 'Dec 2026', monthKey: 'Dec 2026', leads: 7, completed: 3, checkouts: 0, revenue: 0 },
 ];
 
 /* ââââââââââââââââââââââââââââââââââââââââââââ
@@ -939,7 +957,7 @@ export default function PaidAds() {
       {/* âââââââ COST PER CONVERSION TREND âââââââ */}
       <SectionHeader>Cost per Conversion Over Time</SectionHeader>
       <div style={{ fontSize: '0.8em', color: '#888', marginBottom: 12 }}>
-        Monthly Google Ads spend Ã· Salesforce conversions at each funnel stage. November is partial ({(() => { const nov = SF_MONTHLY.find(s => s.monthKey === 'Nov 2026'); return nov ? `${nov.leads} leads` : 'in progress'; })()}).
+        Monthly Google Ads spend Ã· Salesforce conversions at each funnel stage. December is partial ({(() => { const nov = SF_MONTHLY.find(s => s.monthKey === 'Dec 2026'); return nov ? `${nov.leads} leads` : 'in progress'; })()}).
       </div>
       <div style={{ background: '#fff', borderRadius: 12, padding: 16, boxShadow: '0 4px 15px rgba(0,0,0,0.08)', marginBottom: 32 }}>
         <div style={{ height: 320 }}>
